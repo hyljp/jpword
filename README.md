@@ -39,6 +39,7 @@
 words/            每天的单词，文件名必须是 YYYY-MM-DD.md
 build.js          生成网站的脚本
 style.css         样式
+icons/            网站图标
 .github/workflows/pages.yml   推送后自动生成并发布
 ```
 

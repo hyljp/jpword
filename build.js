@@ -1,7 +1,7 @@
 // 生成网站：读取 words/YYYY-MM-DD.md，输出到 _site/
 // 用法：node build.js
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, cpSync } from 'node:fs';
 import { marked } from 'marked';
 
 const SITE_TITLE = '我的单词本';
@@ -42,6 +42,11 @@ const page = (title, body) => `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -108,6 +113,7 @@ mkdirSync(OUT);
 writeFileSync(`${OUT}/index.html`, renderIndex());
 days.forEach((day, i) => writeFileSync(`${OUT}/${day.slug}.html`, renderDay(day, i)));
 copyFileSync('style.css', `${OUT}/style.css`);
+cpSync('icons', `${OUT}/icons`, { recursive: true });
 writeFileSync(`${OUT}/.nojekyll`, '');
 
 console.log(`已生成 ${days.length} 天，输出在 ${OUT}/`);
