@@ -68,18 +68,43 @@ h2 {
   letter-spacing: 0.15em;
 }
 
-.toc h2 {
-  margin: 2rem 0 0.5rem;
-  padding-bottom: 0.3rem;
+.toc details {
   border-bottom: 1px solid var(--line);
+}
+
+.toc summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.9rem 0;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc summary::before {
+  content: "▸";
+  width: 1em;
   color: var(--muted);
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
+  font-size: 0.8em;
+}
+
+.toc details[open] > summary::before {
+  content: "▾";
+}
+
+.toc .month {
+  flex: 1;
+  font-weight: 600;
 }
 
 .toc ol {
-  margin: 0;
-  padding: 0;
+  margin: 0 0 0.75rem;
+  padding: 0 0 0 1.5em;
   list-style: none;
 }
 

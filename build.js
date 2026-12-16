@@ -50,26 +50,33 @@ ${body}
 </html>
 `;
 
-// 目录页：按月分组
+// 目录页：按月折叠，最新的一个月默认展开
 function renderIndex() {
   const total = days.reduce((n, d) => n + d.count, 0);
+  const months = [];
+  for (const day of days) {
+    const name = `${day.year}年${day.month}月`;
+    if (months.at(-1)?.name !== name) months.push({ name, days: [] });
+    months.at(-1).days.push(day);
+  }
+
   let html = `<header class="cover">
 <h1>${esc(SITE_TITLE)}</h1>
 <p class="meta">${days.length} 天 · ${total} 词</p>
 </header>
 <main class="toc">
 `;
-  let currentMonth = '';
-  for (const day of days) {
-    const month = `${day.year}年${day.month}月`;
-    if (month !== currentMonth) {
-      if (currentMonth) html += '</ol>\n';
-      html += `<h2>${month}</h2>\n<ol>\n`;
-      currentMonth = month;
+  months.forEach((month, i) => {
+    const words = month.days.reduce((n, d) => n + d.count, 0);
+    html += `<details${i === 0 ? ' open' : ''}>
+<summary><span class="month">${month.name}</span><span class="count">${month.days.length} 天 · ${words} 词</span></summary>
+<ol>
+`;
+    for (const day of month.days) {
+      html += `<li><a href="${day.slug}.html"><span class="day">${day.label}</span><span class="dots"></span><span class="count">${day.count} 词</span></a></li>\n`;
     }
-    html += `<li><a href="${day.slug}.html"><span class="day">${day.label}</span><span class="dots"></span><span class="count">${day.count} 词</span></a></li>\n`;
-  }
-  if (currentMonth) html += '</ol>\n';
+    html += '</ol>\n</details>\n';
+  });
   if (!days.length) html += '<p class="meta">还没有内容。</p>\n';
   html += '</main>';
   return page(SITE_TITLE, html);
